@@ -144,13 +144,11 @@
 .functions .event-group-date{margin:0;padding:5px 0 14px;text-align:center;color:var(--maroon);font:700 24px/1.4 var(--body)}
 .functions .event-group .event{flex:1;min-width:0;min-height:0;margin:0;padding:14px 0;gap:16px;border:0;border-top:1px solid #c9a96580;border-radius:0;background:transparent;box-shadow:none}
 .functions .event-group .event::before,.functions .event-group .event::after{display:none}
-.functions .event-group .event-visual{width:84px;flex:0 0 84px}
+.functions .event-group .event-visual{width:120px;flex:0 0 120px}
 .functions .event-group .event-info{min-width:0}
 .functions .event-group .event-day{display:none}
 .functions .events > .kuldevi{grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}
-@media(max-width:700px){.functions .event-group{padding:16px 18px}.functions .event-group .event{gap:12px}.functions .event-group .event-visual{width:72px;flex-basis:72px}.functions .events > .kuldevi{width:100%}}
-.functions .event-group .event-visual{width:120px;flex-basis:120px}
-@media(max-width:700px){.functions .event-group .event-visual{width:80px;flex-basis:80px}}
+@media(max-width:700px){.functions .event-group{padding:16px 18px}.functions .event-group .event{gap:12px}.functions .event-group .event-visual{width:80px;flex-basis:80px}.functions .events > .kuldevi{width:100%}}
 /* हमारा परिवार — printed invitation's left, centre and right groups. */
 .functions .family-section{position:relative;margin:42px auto 0;max-width:1120px;color:#703825;text-align:center}
 .functions .family-header{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);margin:0 auto 25px}
@@ -266,29 +264,6 @@
 @media(max-width:940px){
  .js .functions .family-grid .family-column.reveal{opacity:1;transform:none;will-change:auto}
 }
-.functions .family-snehal {
-    padding-top: 20px;
-    border-top: 1px solid #c198584d;
-}
-
-@media (max-width: 940px) {
-    .functions .family-grid .family-snehal {
-        order: 6;
-    }
-
-    .functions .family-grid .family-aagrah {
-        order: 7;
-    }
-
-    .functions .family-grid .family-instruments {
-        order: 8;
-    }
-}
-.functions .family-snehal h4 {
-    font-family: var(--sans);
-    font-weight: 700;
-    word-spacing: 4px;
-}
 .venue-art {
     aspect-ratio: 4 / 3;
     min-height: 0;
@@ -345,7 +320,7 @@
     isolation: isolate;
     height: clamp(570px, 65vw, 910px);
     padding: 0;
-    background: #fff0c9 url('assets/gallery-cream-gold.webp') center / 100% 100% no-repeat;
+    background: #fff0ce url('assets/gallery-cream-gold.webp') center / 100% 100% no-repeat;
     border-block: 1px solid #d1b878;
 }
 #gallery::before, #gallery::after { content: none; }
@@ -422,7 +397,6 @@
     text-wrap: pretty;
 }
 #family .family-anunay .family-names li + li { margin-top: 6px; }
-#family .family-anunay .family-names li:nth-last-child(2) { margin-top: 6px; }
 @media (min-width: 941px) {
     #family {
         width: min(1440px, calc(100vw - 2 * (var(--frame-width) + 18px)));
@@ -446,11 +420,145 @@
     #family .family-instruments { margin-top: 24px; }
 }
 @media (max-width: 940px) {
-    #family .family-anunay .family-names { line-height: 1.78; }
     #family .family-anunay .family-names li + li { margin-top: 7px; }
-    #family .family-anunay .family-names li:nth-last-child(2) { margin-top: 17px; }
 }
 #family .family-anunay .family-names li:nth-last-child(-n+2) {
     margin-top: 0;
     line-height: 1.4;
 }
+
+
+/* Final readability and responsive refinements. */
+.verse .nirvighnam {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(16px, 2.2vw, 24px);
+}
+.functions .family-closing .program-welcome {
+    font: 600 18px/1.8 var(--body);
+    color: #6a0dad;
+    text-align: center;
+}
+.functions .reception h3 { color: var(--maroon); }
+.functions .reception-time { color: #9e3620; font-size: 20px; font-weight: 700; }
+.js .reveal { transition-duration: .45s; }
+
+/* Equal date-card widths: two compact columns on desktop and one on smaller screens. */
+@media (min-width: 941px) {
+    .functions .events > .kuldevi,
+    .functions .events > .event-single {
+        grid-column: auto;
+        width: 100%;
+        justify-self: stretch;
+    }
+    #family .family-grid { row-gap: 20px; }
+    #family .family-instruments {
+        grid-column: 1 / -1;
+        width: 140px;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 940px) {
+    .functions .events > .kuldevi { width: 100%; }
+    .venue-grid { grid-template-columns: 1fr; max-width: 500px; gap: 35px; }
+    #family .family-instruments { margin: 0 auto; }
+}
+@media (max-width: 700px) {
+    .person p:last-child { font-size: 15px; line-height: 1.65; }
+    /* Once the nav reaches the top, park the music control in it
+       rather than in front of invitation text or phone numbers. */
+    body.nav-stuck .site-nav {
+        padding-inline: 10px 62px;
+        gap: 8px;
+    }
+    body.nav-stuck .nav-links { gap: clamp(8px, 2.8vw, 21px); }
+    body.nav-stuck .music-toggle {
+        top: max(5px, env(safe-area-inset-top));
+        right: max(9px, env(safe-area-inset-right));
+        bottom: auto;
+        width: 44px;
+        min-height: 44px;
+        padding: 0;
+    }
+    body.nav-stuck .music-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+@media (max-width: 370px) {
+    .person p:last-child { font-size: 14px; }
+}
+
+
+/* Opening invitation: the senders sit between the venue and the open button. */
+.hero-senders {
+    color: #b00000;
+    text-align: center;
+    margin-top: 5px;
+    animation: hero-enter .8s both 1.26s;
+}
+.hero-senders-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 3px;
+    color: #b00000;
+    font: 600 clamp(15px, 1.6vw, 19px)/1.2 var(--serif);
+}
+.hero-senders-label::before,
+.hero-senders-label::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #b7792e99;
+}
+.hero-senders-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 500 clamp(15px, 1.45vw, 18px)/1.36 var(--body);
+}
+.hero-content { inset: 12% 19% 15%; gap: 5px; }
+.hero-content > * { flex-shrink: 0; }
+.hero-ganesh { width: clamp(52px, 8vh, 94px); height: clamp(52px, 8vh, 94px); }
+.hero h1 { font-size: clamp(48px, min(6.8vw, 11vh), 106px); line-height: 1.1; }
+.hero-flourish { height: 15px; }
+.open-invite { margin-top: 5px; animation-delay: 1.44s; }
+.functions .program-verse { margin: 5px auto 15px; }
+.functions .section-header .section-title { margin-top: 0; }
+
+@media (max-width: 700px) {
+    .hero-content { inset: 24% 10% 13%; gap: 4px; }
+    .hero-ganesh { width: clamp(49px, 7.5vh, 72px); height: clamp(49px, 7.5vh, 72px); }
+    .hero h1 { font-size: clamp(34px, 10.5vw, 66px); }
+    .hero-occasion { font-size: 24px; }
+    .hero-date { font-size: 23px; }
+    .hero-place { font-size: 15px; }
+    .hero-senders { margin-top: 3px; }
+    .hero-senders-label { font-size: 16px; }
+    .hero-senders-list { font-size: 15px; line-height: 1.36; }
+    .open-invite { margin-top: 5px; }
+    .functions .program-verse { margin-bottom: 12px; }
+}
+@media (max-width: 700px) and (max-height: 720px) {
+    .hero-content { inset: 23% 9% 12%; gap: 3px; }
+    .hero-ganesh { width: 49px; height: 49px; }
+    .hero-mantra { font-size: 15px; }
+    .hero-occasion { font-size: 22px; }
+    .hero-date { font-size: 21px; }
+    .hero-place { font-size: 14px; }
+    .hero-senders-label { font-size: 15px; }
+    .hero-senders-list { font-size: 14px; line-height: 1.32; }
+    .open-invite { min-height: 42px; padding: 8px 22px; font-size: 15px; }
+}
+.hero-senders { text-align: left; }
+.hero-senders-label { justify-content: flex-start; }
+.hero-senders-label::before { display: none; }
+@media (min-width: 701px) { .hero-senders { position: absolute; left: 20%; bottom: 5%; margin: 0; } }
+@media (max-width: 700px) { .hero-senders { align-self: flex-start; } }
