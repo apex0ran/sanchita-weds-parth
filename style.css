@@ -450,3 +450,7 @@
     #family .family-anunay .family-names li + li { margin-top: 7px; }
     #family .family-anunay .family-names li:nth-last-child(2) { margin-top: 17px; }
 }
+#family .family-anunay .family-names li:nth-last-child(-n+2) {
+    margin-top: 0;
+    line-height: 1.4;
+}
