@@ -113,7 +113,7 @@
 .functions .ganesh-pujan{background:linear-gradient(125deg,#fff8df,#f2dfac);border-color:#c5a15d}
 .functions .mandap-event{background:linear-gradient(125deg,#fff6dd,#f3e2b9);border-color:#c4a168}
 .functions .mayra{background:linear-gradient(125deg,#fff2e3,#f4d5d1);border-color:#c69180}
-.functions .kuldevi{background:linear-gradient(125deg,#fff7dc,#efdbaa);border-color:#c5a15d}
+.functions .kuldevi{background:linear-gradient(125deg,#fff3dc,#f1c6ae);border-color:#c5a15d}
 .functions .reception{background:linear-gradient(125deg,#fff3da,#f2c8b1);border-color:#c69165}
 .functions .event-single{grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}
 .functions .event-feature{grid-column:1/-1;min-height:225px;padding:32px clamp(22px,4vw,52px);gap:clamp(20px,3vw,38px)}
@@ -330,6 +330,7 @@
     white-space: nowrap;
 }
 .contact-grid a span {color: #a36b28;}
+.contact-grid a{flex-direction:column;gap:0;white-space:normal;text-align:center}.contact-grid a > span{color:var(--maroon)}.contact-grid a .contact-number{font-size:.9em;white-space:nowrap}
 .contact-grid a:hover {text-decoration: underline;text-underline-offset: 4px;}
 @media(max-width:700px) {
     .venue-contacts {max-width:340px;}
@@ -344,7 +345,7 @@
     isolation: isolate;
     height: clamp(570px, 65vw, 910px);
     padding: 0;
-    background: #fff0ce url('assets/gallery-gold-ornaments.webp') center / 100% 100% no-repeat;
+    background: #fff0c9 url('assets/gallery-cream-gold.webp') center / 100% 100% no-repeat;
     border-block: 1px solid #d1b878;
 }
 #gallery::before, #gallery::after { content: none; }
@@ -411,4 +412,41 @@
     #gallery .gallery-track { width: 74%; gap: clamp(9px, 3vw, 18px); }
     #gallery .gallery-card { padding: 2px; border-radius: 11px; box-shadow: 0 0 0 1px #f7d977, 0 0 0 2px #ca922b, 0 4px 10px #71593327; }
     #gallery .gallery-card img { border-radius: 7px; }
+}
+
+/* Extra room for the expanded Anunay list. Keep the established phone reading order. */
+#family .family-anunay .family-names {
+    overflow-wrap: normal;
+    word-break: normal;
+    line-height: 1.78;
+    text-wrap: pretty;
+}
+#family .family-anunay .family-names li + li { margin-top: 6px; }
+#family .family-anunay .family-names li:nth-last-child(2) { margin-top: 6px; }
+@media (min-width: 941px) {
+    #family {
+        width: min(1440px, calc(100vw - 2 * (var(--frame-width) + 18px)));
+        max-width: none;
+        margin-inline: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    #family .family-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+        padding: clamp(24px, 3vw, 40px) clamp(18px, 2.5vw, 32px);
+    }
+    #family .family-middle-groups {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+    #family .family-middle-groups > .family-group + .family-group {
+        padding-top: 20px;
+        border-top: 1px solid #c198584d;
+    }
+    #family .family-instruments { margin-top: 24px; }
+}
+@media (max-width: 940px) {
+    #family .family-anunay .family-names { line-height: 1.78; }
+    #family .family-anunay .family-names li + li { margin-top: 7px; }
+    #family .family-anunay .family-names li:nth-last-child(2) { margin-top: 17px; }
 }
