@@ -344,7 +344,7 @@
     isolation: isolate;
     height: clamp(570px, 65vw, 910px);
     padding: 0;
-    background: #fff0c9 url('assets/gallery-cream-gold.webp') center / 100% 100% no-repeat;
+    background: #fff0ce url('assets/gallery-gold-ornaments.webp') center / 100% 100% no-repeat;
     border-block: 1px solid #d1b878;
 }
 #gallery::before, #gallery::after { content: none; }
