@@ -497,7 +497,7 @@
 
 /* Opening invitation: the senders sit between the venue and the open button. */
 .hero-senders {
-    color: #b00000;
+    color: #6c0000;
     text-align: center;
     margin-top: 5px;
     animation: hero-enter .8s both 1.26s;
@@ -508,7 +508,7 @@
     justify-content: center;
     gap: 9px;
     margin-bottom: 3px;
-    color: #b00000;
+    color: #741d23;
     font: 600 clamp(15px, 1.6vw, 19px)/1.2 var(--serif);
 }
 .hero-senders-label::before,
@@ -557,8 +557,61 @@
     .hero-senders-list { font-size: 14px; line-height: 1.32; }
     .open-invite { min-height: 42px; padding: 8px 22px; font-size: 15px; }
 }
-.hero-senders { text-align: left; }
-.hero-senders-label { justify-content: flex-start; }
-.hero-senders-label::before { display: none; }
-@media (min-width: 701px) { .hero-senders { position: absolute; left: 20%; bottom: 5%; margin: 0; } }
-@media (max-width: 700px) { .hero-senders { align-self: flex-start; } }
+
+
+/* Center the opening invitation and leave breathing room above the couple names. */
+.hero-content { padding-bottom: 12px; }
+.hero h1 { margin-top: clamp(15px, 2.6vh, 26px); }
+.hero-senders { align-self: center; position: static; text-align: center; }
+.hero-senders-label { justify-content: center; }
+.contact-grid > a:last-child { grid-column: 1 / -1; justify-self: center; }
+
+@media (max-width: 700px) {
+    .hero-content { padding-bottom: 7px; }
+    .hero h1 { margin-top: clamp(10px, 1.9vh, 16px); }
+}
+@media (max-width: 700px) and (max-height: 720px) {
+    .hero-content { padding-bottom: 4px; }
+    .hero h1 { margin-top: 8px; }
+}
+@media (min-width: 701px) {
+    .hero {
+        min-height: 820px;
+    }
+
+    .hero-content {
+        inset: 20% 19% 13%;
+    }
+}
+#gallery .gallery-track {
+    grid-template-columns: 1fr 1.3fr 1fr;
+    width: min(80%, 1050px);
+    gap: clamp(10px, 1.5vw, 24px);
+}
+
+#gallery .couple-photo img {
+    object-fit: contain;
+    object-position: center;
+    background: #f9e8bb;
+}
+
+@media (max-width: 700px) {
+    #gallery .gallery-track {
+        width: 82%;
+        gap: 7px;
+    }
+}
+#gallery .gallery-track {
+    grid-template-columns: 1fr;
+    width: auto;
+    height: 58%;
+    aspect-ratio: 3 / 4;
+    max-width: 82%;
+    bottom: auto;
+    gap: 0;
+}
+
+#gallery .couple-photo img {
+    object-fit: contain;
+    object-position: center;
+}
